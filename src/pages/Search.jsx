@@ -144,7 +144,7 @@ function Search({ onPlay, favorites = [], onToggleFavorite }) {
               <SongRow
                 key={song.trackId}
                 song={song}
-                onPlay={onPlay}
+                onPlay={(selectedSong) => onPlay?.(selectedSong, songs)}
                 isFavorite={favorites.some((item) => item.trackId === song.trackId)}
                 onToggleFavorite={onToggleFavorite}
               />

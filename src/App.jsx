@@ -36,6 +36,70 @@ const INITIAL_PLAYLISTS = [
 function App() {
   const [playlists, setPlaylists] = useState(INITIAL_PLAYLISTS)
   const [favorites, setFavorites] = useState([])
+  const [currentSong, setCurrentSong] = useState(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [queue, setQueue] = useState([])
+  const [history, setHistory] = useState([])
+
+  const playSong = (song, nextQueue) => {
+    if (!song?.previewUrl) return
+
+    if (currentSong && currentSong.trackId !== song.trackId) {
+      setHistory((prev) => [
+        currentSong,
+        ...prev.filter((item) => item.trackId !== currentSong.trackId),
+      ])
+    }
+
+    if (Array.isArray(nextQueue) && nextQueue.length > 0) {
+      setQueue(nextQueue.filter((item) => Boolean(item?.previewUrl)))
+    } else {
+      setQueue((prev) => {
+        if (prev.some((item) => item.trackId === song.trackId)) {
+          return prev
+        }
+        return [song, ...prev]
+      })
+    }
+
+    setCurrentSong(song)
+    setIsPlaying(true)
+  }
+
+  const handleTogglePlay = () => {
+    if (!currentSong?.previewUrl) return
+    setIsPlaying((prev) => !prev)
+  }
+
+  const handleNext = () => {
+    if (!currentSong || queue.length === 0) {
+      setIsPlaying(false)
+      return
+    }
+
+    const index = queue.findIndex((item) => item.trackId === currentSong.trackId)
+    if (index >= 0 && index + 1 < queue.length) {
+      const nextSong = queue[index + 1]
+      setHistory((prev) => [
+        currentSong,
+        ...prev.filter((item) => item.trackId !== currentSong.trackId),
+      ])
+      setCurrentSong(nextSong)
+      setIsPlaying(true)
+    } else {
+      setIsPlaying(false)
+    }
+  }
+
+  const handlePrev = () => {
+    if (!currentSong || queue.length === 0) return
+
+    const index = queue.findIndex((item) => item.trackId === currentSong.trackId)
+    if (index > 0) {
+      setCurrentSong(queue[index - 1])
+      setIsPlaying(true)
+    }
+  }
 
   const handleCreatePlaylist = ({ name, description }) => {
     const newPlaylist = {
@@ -70,6 +134,7 @@ function App() {
                 path="/"
                 element={
                   <Home
+                    onPlay={playSong}
                     favorites={favorites}
                     onToggleFavorite={toggleFavorite}
                   />
@@ -79,6 +144,7 @@ function App() {
                 path="/buscador"
                 element={
                   <Search
+                    onPlay={playSong}
                     favorites={favorites}
                     onToggleFavorite={toggleFavorite}
                   />
@@ -90,17 +156,38 @@ function App() {
                   <Library
                     playlists={playlists}
                     favorites={favorites}
+                    onPlay={playSong}
                     onCreatePlaylist={handleCreatePlaylist}
                     onToggleFavorite={toggleFavorite}
                   />
                 }
               />
-              <Route path="/reproductor" element={<Player />} />
+              <Route
+                path="/reproductor"
+                element={
+                  <Player
+                    currentSong={currentSong}
+                    isPlaying={isPlaying}
+                    queue={queue}
+                    history={history}
+                    onTogglePlay={handleTogglePlay}
+                    onPlay={playSong}
+                  />
+                }
+              />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
         </div>
-        <PlayerBar favorites={favorites} onToggleFavorite={toggleFavorite} />
+        <PlayerBar
+          currentSong={currentSong}
+          isPlaying={isPlaying}
+          favorites={favorites}
+          onTogglePlay={handleTogglePlay}
+          onToggleFavorite={toggleFavorite}
+          onNext={handleNext}
+          onPrev={handlePrev}
+        />
       </div>
     </BrowserRouter>
   )

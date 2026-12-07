@@ -77,7 +77,11 @@ function Home({ onPlay, favorites = [], onToggleFavorite }) {
             <h2 className="home-section-title">Lanzamientos recientes</h2>
             <div className="home-grid">
               {recentSongs.map((song) => (
-                <SongCard key={song.trackId} song={song} onPlay={onPlay} />
+                <SongCard
+                  key={song.trackId}
+                  song={song}
+                  onPlay={(selectedSong) => onPlay?.(selectedSong, songs)}
+                />
               ))}
             </div>
           </section>
@@ -90,7 +94,7 @@ function Home({ onPlay, favorites = [], onToggleFavorite }) {
                   key={song.trackId}
                   song={song}
                   index={index}
-                  onPlay={onPlay}
+                  onPlay={(selectedSong) => onPlay?.(selectedSong, songs)}
                   isFavorite={favorites.some((item) => item.trackId === song.trackId)}
                   onToggleFavorite={onToggleFavorite}
                 />

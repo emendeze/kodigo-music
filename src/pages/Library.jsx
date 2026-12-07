@@ -128,7 +128,7 @@ function Library({
               <SongRow
                 key={song.trackId}
                 song={song}
-                onPlay={onPlay}
+                onPlay={(selectedSong) => onPlay?.(selectedSong, favorites)}
                 isFavorite
                 onToggleFavorite={onToggleFavorite}
               />
