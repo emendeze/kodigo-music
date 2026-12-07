@@ -1,0 +1,57 @@
+:root {
+  /* Colores */
+  --color-primary: #9B2F00;
+  --color-primary-hover: #C2410C;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #006A61;
+  --color-secondary-container: #86F2E4;
+  --color-on-secondary-container: #006F66;
+  --color-bg: #FFF8F6;
+  --color-surface-low: #FFF1ED;
+  --color-surface: #FFE9E3;
+  --color-surface-high: #FCE3DB;
+  --color-surface-lowest: #FFFFFF;
+  --color-text: #261814;
+  --color-text-muted: #59413A;
+  --color-border: #E1BFB5;
+  --color-error: #BA1A1A;
+
+  /* Radios */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Fuentes */
+  --font-heading: 'Fraunces', serif;
+  --font-body: 'Overpass', sans-serif;
+  --font-mono: 'Azeret Mono', monospace;
+
+  /* Tamaños de texto (mobile-first) */
+  --text-display: 32px;
+  --text-headline-lg: 32px;
+  --text-headline-md: 24px;
+  --text-title-lg: 20px;
+  --text-title-md: 16px;
+  --text-body-lg: 16px;
+  --text-body-md: 14px;
+  --text-label-lg: 14px;
+  --text-label-sm: 12px;
+  --text-mono-md: 13px;
+  --text-mono-sm: 12px;
+
+  /* Espaciados */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-display: 44px;
+  }
+}
